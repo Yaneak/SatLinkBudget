@@ -1,0 +1,11 @@
+# 直接依赖（固定版本，与开发环境 .venv 实测一致）
+# PySide6_Addons / PySide6_Essentials / shiboken6 为 PySide6 的自动传递依赖，无需显式列出
+PySide6==6.11.1
+PyYAML==6.0.3
+requests==2.34.2
+markdown2==2.5.5
+cryptography==50.0.1
+numpy==2.5.3
+
+# 打包用（build_exe.bat 会自动安装，如需手动打包再取消注释）
+# pyinstaller==6.22.3

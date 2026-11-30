@@ -1,0 +1,67 @@
+import customtkinter as ctk
+import tkinter as tk
+import math
+
+ctk.set_appearance_mode("dark")
+
+class EnhancedFlowApp:
+    def __init__(self):
+        self.root = ctk.CTk()
+        self.root.geometry("900x600")
+        self.canvas = tk.Canvas(self.root, bg='#0a0a1a', highlightthickness=0)
+        self.canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        
+        # 创建 20 条细光带（更密集）
+        self.bars = []
+        self.colors = ['#ff4b4b', '#ff9a4b', '#ffd94b', '#8bff4b', '#4bffd9', '#4b7aff', '#b84bff', '#ff4b9d']
+        self.width, self.height = 900, 600
+        self.offset = 0
+        
+        for i in range(20):
+            # 每一条更窄，高度 12px
+            y_base = i * 30 + 10
+            bar = self.canvas.create_rectangle(
+                0, y_base, self.width, y_base + 12,
+                fill=self.colors[i % len(self.colors)],
+                outline='',
+                stipple='gray50',  # 半透明点阵，产生发光感
+                tags='bar'
+            )
+            self.bars.append(bar)
+        
+        # 加上少量闪烁粒子点缀（增强质感）
+        self.stars = []
+        for _ in range(60):
+            x = random.randint(0, self.width)
+            y = random.randint(0, self.height)
+            r = random.randint(1, 3)
+            star = self.canvas.create_oval(x-r, y-r, x+r, y+r, fill='white', outline='')
+            self.stars.append(star)
+        
+        self.animate()
+        self.root.mainloop()
+    
+    def animate(self):
+        self.offset += 0.8
+        for idx, bar_id in enumerate(self.bars):
+            # 波浪浮动
+            shift = 20 * math.sin(math.radians(self.offset + idx * 15))
+            width_scale = 0.6 + 0.4 * math.sin(math.radians(self.offset * 0.3 + idx * 25))
+            y_base = idx * 30 + 10
+            y1 = y_base + shift
+            y2 = y_base + 12 + shift
+            x2 = self.width * width_scale
+            self.canvas.coords(bar_id, 0, y1, x2, y2)
+        
+        # 星星缓慢闪烁（修改透明度模拟，这里简单改变大小）
+        for idx, star in enumerate(self.stars):
+            phase = math.sin(math.radians(self.offset * 0.5 + idx * 30))
+            scale = 0.5 + 0.5 * phase
+            # 因为 canvas 不支持单独修改圆的大小，我们用 coords 重绘，但为了性能，不在此实现。
+            # 只是示例，可改为改变颜色亮度。
+            pass
+        
+        self.root.after(30, self.animate)
+
+if __name__ == "__main__":
+    app = EnhancedFlowApp()

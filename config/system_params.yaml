@@ -1,0 +1,63 @@
+# config/system_params.yaml
+
+# 卫星参数
+satellite:
+  # 各链路 EIRP（从卫星发射的链路）
+  telemetry_eirp_dBm: 28.0      # 遥测下行 EIRP (卫星发射)
+  data_eirp_dBm: 30.0           # 数传下行 EIRP (卫星发射)
+  
+  # 卫星接收 G/T（用于上注和 TTC 上行）
+  sat_gt_dB/K: -41.55
+  
+  orbit:
+    altitude_km: 500
+    inclination_deg: 97.4
+
+  # 各链路频率
+  frequency:
+    TTC_freq_ghz: 7.2385        # TTC 上行（地面站发射，卫星接收）
+    Telemetry_freq_ghz: 8.350   # 遥测下行（卫星发射，地面站接收）
+    Data_Uplink_freq_ghz: 7.2385   # 上注上行（地面站发射，卫星接收）
+    Data_Downlink_freq_ghz: 8.350 # 数传下行（卫星发射，地面站接收）
+
+  # 各链路速率
+  rate:
+    TTC_rate_bps: 2000
+    Telemetry_rate_bps: 4096
+    Data_Upload_rate_Mbps: 1.0
+    Data_Transmission_rate_Mbps: 5.0
+
+# 地面站仰角（移至地面站参数）
+ground_station:
+  elevation_deg: 5.0            # 仰角
+  13m:
+    eirp_dBW: 74.50
+    gt_dB/K: 35.50
+  12m:
+    eirp_dBW: 72.00
+    gt_dB/K: 35.00
+  7.5m:
+    eirp_dBW: 68.00
+    gt_dB/K: 30.50
+  4.5m:
+    eirp_dBW: 64.00
+    gt_dB/K: 26.00
+  1.8m:
+    eirp_dBW: 57.30
+    gt_dB/K: 18.00
+
+# 链路损耗条件
+condition:
+  atmospheric_attenuation: 2
+  rain_attenuation: 0.5
+  polarization_loss: 1
+  feed_loss: 1.5
+  decoding_loss: 2.5
+  coding_gain: 6.0
+  EbN0_QPSK_theory: 10.5
+  Data_Uplink_power_split_ratio_Loss: 0.0
+
+# 物理常量
+physical_constants:
+  Earth_Radius_Km: 6378.137
+  Boltzmann_constant: -198.60
