@@ -12,8 +12,8 @@ from ui_dialogs import LoginDialog
 
 def main():
     app = QApplication(sys.argv)
-    app.setApplicationName("星地链路预算计算器")
-    app.setApplicationDisplayName("星地链路预算计算器")
+    app.setApplicationName("Satellite-To-Ground Link Budget")
+    app.setApplicationDisplayName("Satellite-To-Ground Link Budget")
 
     # 全局无衬线字体（微软雅黑）
     app.setFont(QFont("Microsoft YaHei", 10))

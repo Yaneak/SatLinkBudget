@@ -32,10 +32,10 @@ def resource_path(relative_path):
 
 
 def _user_config_dir():
-    """用户配置目录：打包后放 %APPDATA%\\AILinkBudget，开发环境放项目 config 目录"""
+    """用户配置目录：打包后放 %APPDATA%\\SatLinkBudget，开发环境放项目 config 目录"""
     if getattr(sys, 'frozen', False):
         appdata = os.getenv('APPDATA', os.path.expanduser("~"))
-        folder = os.path.join(appdata, "AILinkBudget")
+        folder = os.path.join(appdata, "SatLinkBudget")
     else:
         folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config")
     return folder

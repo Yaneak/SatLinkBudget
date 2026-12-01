@@ -1,7 +1,7 @@
 @echo off
 REM ============================================================
-REM  星地链路预算计算器 —— PyInstaller 打包脚本（使用项目 .venv）
-REM  产物：dist\AILinkBudget.exe（单文件、无控制台窗口）
+REM  Satellite-To-Ground Link Budget —— PyInstaller 打包脚本（使用项目 .venv）
+REM  产物：dist\SatLinkBudget.exe（单文件、无控制台窗口）
 REM ============================================================
 setlocal
 cd /d "%~dp0"
@@ -30,7 +30,7 @@ if exist dist  rmdir /s /q dist
     --clean ^
     --onefile ^
     --noconsole ^
-    --name "AILinkBudget" ^
+    --name "SatLinkBudget" ^
     --add-data "config;config" ^
     --hidden-import PySide6.QtCore ^
     --hidden-import PySide6.QtGui ^
@@ -47,5 +47,5 @@ if exist dist  rmdir /s /q dist
     main.py
 
 echo.
-echo [完成] 可执行文件位于 dist\AILinkBudget.exe
+echo [完成] 可执行文件位于 dist\SatLinkBudget.exe
 endlocal

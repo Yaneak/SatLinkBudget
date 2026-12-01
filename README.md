@@ -1,10 +1,39 @@
-# 🛰️ 星地链路预算计算器（PySide6 + DeepSeek AI）
+# Satellite-To-Ground Link Budget（PySide6 + AI）
 
 一个用于星地链路预算计算的桌面工具：计算**遥控上行 / 上注上行 / 遥测下行 / 数传下行**四条链路的
 C/N0、Eb/N0、P/N0 与链路余量，并以绿/黄/红三色指示灯直观展示链路状态；同时集成 DeepSeek 在线
 AI 分析，可对当前计算结果给出专业、量化的优化建议。
 
 > 本版本已从 `customtkinter` 完全重构为 **PySide6**（原生现代控件 + QSS 样式表 + 深/浅主题）。
+
+---
+
+## 当前版本：Web 前端 + Qt 外壳（推荐）
+
+2026-12 起主线版本把界面重写为单页 Web 应用（`web/` 目录），由 PySide6 QtWebEngine
+外壳承载，打包为 `LinkBudget.exe`：
+
+- **逐链路调制 / 编码**：四条链路各自选调制（BPSK / QPSK / 8PSK / 16APSK）、
+  编码（15 种，含 LDPC 7/8、Turbo 1/6、RS+卷积 1/2 等）与目标 BER，
+  门限按本链路配置实时计算。
+- **余量 vs 仰角**：右上角切换链路，18 个仰角点（5°→90°）扫描，保留 3 dB 参考线。
+- **导出 Excel**：4 个工作表，依次为 遥控上行 / 遥测下行 / 上注上行 / 数传下行，
+  行结构对齐链路预算模板，单元格全部居中，文件直接写到 exe 同目录。
+- **AI 分析**：抽屉内配置服务商（DeepSeek / 阿里云百炼 / Kimi / 智谱 / OpenAI /
+  自定义）、Base URL、模型与 API Key；请求经本机 HTTP 服务转发，绕开跨域限制。
+- **启动动画**：Pad 侧 Hermes CN 前端那套五步授权流程，品牌字样替换为本项目名。
+
+运行与打包：
+
+```bash
+cd web
+python launcher_qt_http.py                            # 开发态直接运行
+python -m PyInstaller LinkBudget.spec --noconfirm     # 产物在 dist/LinkBudget/
+```
+
+体积约 485 MB（内置 Chromium 渲染内核，不依赖系统 Edge，解压即用）。
+
+> 下面两个章节描述的是早期的 PySide6 原生控件版本，保留作参考与对照。
 
 ---
 
@@ -28,7 +57,7 @@ AI Link Budget/
 │   ├── ui_main.py.bak           # 原始备份
 │   └── ui_main_ctk_legacy.py.bak # 旧 customtkinter 版 ui_main.py 备份
 ├── requirements.txt             # 依赖清单（固定版本）
-├── AILinkBudget.spec            # PyInstaller 打包配方（等价于 build_exe.bat）
+├── SatLinkBudget.spec            # PyInstaller 打包配方（等价于 build_exe.bat）
 ├── build_exe.bat                # PyInstaller 一键打包脚本（Windows，GBK 编码）
 ├── README.md                    # 本文件
 └── .gitignore
@@ -85,7 +114,7 @@ AI Link Budget/
 ### 6. API Key 安全存储
 - 使用 `cryptography` 的 **Fernet** 对称加密；`Fernet` 密钥由「随机 salt + 机器绑定信息（CPU/系统/MAC）」
   经 **PBKDF2-HMAC-SHA256（20 万次迭代）** 派生；salt 存在用户配置文件，**API Key 明文绝不落盘**；
-- 用户配置与系统参数分离：打包后位于 `%APPDATA%\AILinkBudget\user_config.json`，
+- 用户配置与系统参数分离：打包后位于 `%APPDATA%\SatLinkBudget\user_config.json`，
   开发环境位于 `config/user_config.json`。
 
 ---
@@ -134,7 +163,7 @@ python -m venv .venv
     --clean ^
     --onefile ^
     --noconsole ^
-    --name "AILinkBudget" ^
+    --name "SatLinkBudget" ^
     --add-data "config;config" ^
     --hidden-import PySide6.QtCore ^
     --hidden-import PySide6.QtGui ^
@@ -157,7 +186,7 @@ python -m venv .venv
   运行时通过 `sys._MEIPASS` 读取；
 - `--hidden-import`：显式声明 PySide6 / shiboken6 / yaml / requests / markdown2 / cryptography / numpy；
 - `--collect-submodules PySide6`、`--collect-data markdown2`：收集 Qt 子模块与 markdown2 数据文件；
-- 打包产物位于 `dist\AILinkBudget.exe`。运行后数据库优先放 exe 同级目录，不可写时回落到 `%APPDATA%`。
+- 打包产物位于 `dist\SatLinkBudget.exe`。运行后数据库优先放 exe 同级目录，不可写时回落到 `%APPDATA%`。
 
 如需自定义图标，追加：`--icon "assets\app.ico"`（需自行准备图标文件）。
 
@@ -167,9 +196,9 @@ python -m venv .venv
 
 所有路径处理均兼容开发环境与 PyInstaller 打包环境：
 - 资源文件（`config/system_params.yaml`）：`sys.frozen` / `sys._MEIPASS` 判定；
-- 链路历史数据库 `history.db`：打包后优先 exe 同级目录，不可写回落 `%APPDATA%\SatelliteLinkBudget`；
-- 聊天历史数据库 `chat_history.db`：打包后优先 exe 同级目录，不可写回落 `%APPDATA%\AILinkBudget`；
-- 用户配置 `user_config.json`：打包后置于 `%APPDATA%\AILinkBudget`，开发环境置于 `config/`。
+- 链路历史数据库 `history.db`：打包后优先 exe 同级目录，不可写回落 `%APPDATA%\SatLinkBudget`；
+- 聊天历史数据库 `chat_history.db`：打包后优先 exe 同级目录，不可写回落 `%APPDATA%\SatLinkBudget`；
+- 用户配置 `user_config.json`：打包后置于 `%APPDATA%\SatLinkBudget`，开发环境置于 `config/`。
 
 ---
 

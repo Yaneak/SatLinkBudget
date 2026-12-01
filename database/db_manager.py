@@ -24,7 +24,7 @@ def get_db_path():
         except Exception:
             # 回退到 %APPDATA% 目录
             appdata = os.getenv('APPDATA', os.path.expanduser("~"))
-            app_folder = os.path.join(appdata, "SatelliteLinkBudget")
+            app_folder = os.path.join(appdata, "SatLinkBudget")
             os.makedirs(app_folder, exist_ok=True)
             return os.path.join(app_folder, "history.db")
     else:

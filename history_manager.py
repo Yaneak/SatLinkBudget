@@ -20,7 +20,7 @@ def get_chat_db_path():
             return db_path
         except Exception:
             appdata = os.getenv('APPDATA', os.path.expanduser("~"))
-            app_folder = os.path.join(appdata, "AILinkBudget")
+            app_folder = os.path.join(appdata, "SatLinkBudget")
             os.makedirs(app_folder, exist_ok=True)
             return os.path.join(app_folder, "chat_history.db")
     else:

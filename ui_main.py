@@ -233,7 +233,7 @@ class MainWindow(QMainWindow):
     def __init__(self, config_manager, parent=None):
         super().__init__(parent)
         self.config = config_manager
-        self.setWindowTitle("🛰️ 星地链路预算计算器 (四链路)  |  Author: YXJ")
+        self.setWindowTitle("Satellite-To-Ground Link Budget (4 links)  |  Author: YXJ")
         self.resize(1520, 940)
         self.setMinimumSize(1280, 780)
 
@@ -367,7 +367,7 @@ class MainWindow(QMainWindow):
         lay.setContentsMargins(14, 10, 14, 10)
         lay.setSpacing(10)
 
-        title = QLabel("🛰️ 星地链路预算计算器")
+        title = QLabel("Satellite-To-Ground Link Budget")
         title.setObjectName("appTitle")
         lay.addWidget(title)
         lay.addSpacing(16)
