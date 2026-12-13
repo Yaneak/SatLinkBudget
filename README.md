@@ -88,4 +88,4 @@ SatLinkBudget/
 
 ## 许可
 
-暂未附带开源许可证。如需在项目中复用，请先联系作者取得授权。
+本项目采用 [MIT License](LICENSE)。
